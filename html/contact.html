@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Services Marketplace | Contact Us</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">Student Services Marketplace</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="providers.html">Providers</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-service.html">Add Service</a></li>
+          <li class="nav-item"><a class="nav-link" href="request-service.html">Request Service</a></li>
+          <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+          <h1 class="h3 fw-bold mb-2">Contact Us</h1>
+          <p class="text-secondary mb-4">Send us your question or feedback and we'll reply as soon as possible.</p>
+
+          <div id="contactSuccess" class="alert alert-success d-none" role="alert"></div>
+
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="contactName" class="form-label">Name</label>
+              <input type="text" id="contactName" class="form-control" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="contactEmail" class="form-label">Email</label>
+              <input type="email" id="contactEmail" class="form-control" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="contactMessage" class="form-label">Message</label>
+              <textarea id="contactMessage" rows="4" class="form-control" required></textarea>
+              <div class="invalid-feedback">Please write your message.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary px-4">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-section py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small gap-2">
+      <span>Web Development - Information Technology- Second Level- Dr. Ashraf Abdelaziz</span>
+      <a href="../index.html" class="text-decoration-none text-secondary">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Services Marketplace | Service Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="../index.html">Student Services Marketplace</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active fw-semibold" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="providers.html">Providers</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-service.html">Add Service</a></li>
+          <li class="nav-item"><a class="nav-link" href="request-service.html">Request Service</a></li>
+          <li class="nav-item"><a class="nav-link" href="how-it-works.html">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5" id="detailsApp" v-cloak>
+    <div class="row justify-content-center">
+      <div class="col-lg-9" id="serviceDetailsContainer">
+        <div v-if="loading" class="text-center text-secondary py-5">Loading service details...</div>
+
+        <div v-else-if="service" class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="badge badge-accent px-3 py-2 rounded-pill">{{ service.categoryName }}</span>
+            <span class="fs-5 fw-bold text-accent">{{ service.price }}</span>
+          </div>
+          <h1 class="h3 fw-bold mb-3">{{ service.title }}</h1>
+          <p class="text-secondary lh-lg">{{ service.fullDesc }}</p>
+          <hr class="my-4">
+          <div class="row g-3 mb-4 small">
+            <div class="col-sm-6"><strong>Provider:</strong> {{ service.providerName }}</div>
+            <div class="col-sm-6"><strong>Major:</strong> {{ service.providerMajor }}</div>
+            <div class="col-sm-6"><strong>Expected duration:</strong> {{ service.duration }}</div>
+            <div class="col-sm-6"><strong>Rating:</strong> ⭐ {{ service.rating }}<span v-if="service.rating !== 'New'"> / 5</span></div>
+            <div class="col-12"><strong>Contact info:</strong> {{ service.contact }}</div>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <a :href="requestUrl" class="btn btn-primary px-4">Request This Service</a>
+            <a href="services.html" class="btn btn-outline-primary px-4">Back to Services</a>
+          </div>
+        </div>
+
+        <div v-else class="alert alert-warning text-center">
+          The requested service was not found. <a href="services.html" class="alert-link">Back to the services list</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-section py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small gap-2">
+      <span>Web Development - Information Technology- Second Level- Dr. Ashraf Abdelaziz</span>
+      <a href="services.html" class="text-decoration-none text-secondary">Browse All Services</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/vendor/vue.global.prod.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/db.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/vue-app.js"></script>
+</body>
+</html>
