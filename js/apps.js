@@ -18,7 +18,7 @@ function renderServiceCard(service, base = "") {
         </div>
         <div>
           <div class="d-flex justify-content-between align-items-center small text-secondary border-top pt-3 mb-3">
-            <span>👤 ${service.providerName}</span>
+            <span><img src="${base ? '' : ''}${base ? '' : ''}" hidden>
             <span>⭐ ${service.rating}</span>
           </div>
           <a href="${base}service-details.html?id=${service.id}" class="btn btn-primary w-100">View Details</a>
